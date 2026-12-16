@@ -10,8 +10,8 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// SIO_TCP_INFO is WSAIoctl's vendor control code for TCP_INFO_v0.
-const sioTCPInfo = 0x98000027
+// SIO_TCP_INFO is _WSAIORW(IOC_VENDOR, 39), the WSAIoctl code for TCP_INFO_v0.
+const sioTCPInfo = 0xD8000027
 
 type tcpInfoV0 struct {
 	State             uint32
@@ -22,14 +22,19 @@ type tcpInfoV0 struct {
 	RTTUS             uint32
 	MinRTTUS          uint32
 	BytesInFlight     uint32
-	BytesOut          uint32
-	BytesIn           uint32
+	Cwnd              uint32
+	SndWnd            uint32
+	RcvWnd            uint32
+	RcvBuf            uint32
+	BytesOut          uint64
+	BytesIn           uint64
 	BytesReordered    uint32
 	BytesRetrans      uint32
 	FastRetrans       uint32
 	DupAcksIn         uint32
 	TimeoutEpisodes   uint32
-	SynRetrans        uint32
+	SynRetrans        uint8
+	_                 [3]byte
 }
 
 func readTCPSample(conn *net.TCPConn) (sample TCPSample, err error) {
