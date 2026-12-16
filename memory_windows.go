@@ -8,9 +8,9 @@ import (
 )
 
 var (
-	kernel32Memory = syscall.NewLazyDLL("kernel32.dll")
+	kernel32Memory                   = syscall.NewLazyDLL("kernel32.dll")
 	createMemoryResourceNotification = kernel32Memory.NewProc("CreateMemoryResourceNotification")
-	queryMemoryResourceNotification = kernel32Memory.NewProc("QueryMemoryResourceNotification")
+	queryMemoryResourceNotification  = kernel32Memory.NewProc("QueryMemoryResourceNotification")
 )
 
 func readMemorySample() (MemorySample, error) {

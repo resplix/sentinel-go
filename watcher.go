@@ -8,8 +8,8 @@ import (
 
 type tcpWatch struct {
 	connection *net.TCPConn
-	thresholds  TCPThresholds
-	previous    *TCPSample
+	thresholds TCPThresholds
+	previous   *TCPSample
 }
 
 // Watcher polls configured probes on the caller's schedule. Probe failures

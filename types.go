@@ -15,12 +15,12 @@ func counter(value uint64) OptionalUint64 { return OptionalUint64{Value: value, 
 // TCPSample contains telemetry from one established TCP connection. Counter
 // availability differs by operating system.
 type TCPSample struct {
-	UnackedPackets      OptionalUint64
-	UnackedBytes        OptionalUint64
+	UnackedPackets       OptionalUint64
+	UnackedBytes         OptionalUint64
 	RetransmittedPackets OptionalUint64
-	RetransmittedBytes  OptionalUint64
-	SmoothedRTT         time.Duration
-	HasSmoothedRTT      bool
+	RetransmittedBytes   OptionalUint64
+	SmoothedRTT          time.Duration
+	HasSmoothedRTT       bool
 }
 
 // TCPMetric identifies the unit reported by a TCP event.
@@ -58,8 +58,8 @@ type TCPEvent struct {
 // TCPThresholds configures TCP events. A nil threshold disables that metric;
 // configured thresholds must be positive. Retransmission thresholds are per sample.
 type TCPThresholds struct {
-	UnackedPackets               *uint64
-	UnackedBytes                 *uint64
+	UnackedPackets                *uint64
+	UnackedBytes                  *uint64
 	RetransmittedPacketsPerSample *uint64
 	RetransmittedBytesPerSample   *uint64
 }
@@ -127,11 +127,11 @@ const (
 
 // MemorySample is one point-in-time operating-system memory pressure sample.
 type MemorySample struct {
-	Platform          MemoryPlatform
-	SomeAvg10Percent  float64
-	FullAvg10Percent  float64
-	MacOSLevel        MacOSMemoryPressure
-	WindowsLowMemory  bool
+	Platform         MemoryPlatform
+	SomeAvg10Percent float64
+	FullAvg10Percent float64
+	MacOSLevel       MacOSMemoryPressure
+	WindowsLowMemory bool
 }
 
 // MemoryTrigger describes why a sample crossed a configured threshold.

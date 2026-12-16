@@ -47,10 +47,10 @@ func (c TCPKeepaliveConfig) Apply(conn *net.TCPConn) error {
 
 func validateTCPThresholds(t TCPThresholds) error {
 	for name, value := range map[string]*uint64{
-		"unacked packets": t.UnackedPackets,
-		"unacked bytes": t.UnackedBytes,
+		"unacked packets":       t.UnackedPackets,
+		"unacked bytes":         t.UnackedBytes,
 		"retransmitted packets": t.RetransmittedPacketsPerSample,
-		"retransmitted bytes": t.RetransmittedBytesPerSample,
+		"retransmitted bytes":   t.RetransmittedBytesPerSample,
 	} {
 		if value != nil && *value == 0 {
 			return fmt.Errorf("%s threshold must be positive", name)

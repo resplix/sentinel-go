@@ -14,7 +14,7 @@ type ShutdownSignals struct {
 }
 
 var (
-	shutdownOnce sync.Once
+	shutdownOnce  sync.Once
 	shutdownState *ShutdownSignals
 )
 
