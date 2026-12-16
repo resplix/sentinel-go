@@ -1,6 +1,9 @@
 package sentinel
 
-import "time"
+import (
+	"errors"
+	"time"
+)
 
 // StorageProbe observes caller-owned synchronous operations.
 type StorageProbe struct{ SlowSyncThreshold time.Duration }
@@ -12,6 +15,9 @@ func NewStorageProbe(slowSyncThreshold time.Duration) StorageProbe {
 
 // MeasureSync runs sync exactly once and returns its original error and event.
 func (p StorageProbe) MeasureSync(syncOperation func() error) SyncObservation {
+	if syncOperation == nil {
+		return SyncObservation{Err: errors.New("sync operation is nil")}
+	}
 	start := time.Now()
 	err := syncOperation()
 	return SyncObservation{Err: err, Event: p.ObserveSync(time.Since(start), err)}

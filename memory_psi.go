@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"math"
 	"strconv"
 	"strings"
 )
@@ -32,7 +33,7 @@ func parsePSI(reader io.Reader) (MemorySample, error) {
 				continue
 			}
 			parsed, err := strconv.ParseFloat(raw, 64)
-			if err != nil || parsed < 0 || parsed > 100 {
+			if err != nil || math.IsNaN(parsed) || math.IsInf(parsed, 0) || parsed < 0 || parsed > 100 {
 				return MemorySample{}, fmt.Errorf("invalid PSI %s avg10 value %q", fields[0], raw)
 			}
 			value = &parsed
