@@ -26,11 +26,7 @@ func InstallShutdownSignals() *ShutdownSignals {
 		signal.Notify(ch, platformShutdownSignals()...)
 		go func() {
 			for sig := range ch {
-				code := uint32(ShutdownInterrupt)
-				if sig.String() == "terminated" {
-					code = uint32(ShutdownTerminate)
-				}
-				shutdownState.received.CompareAndSwap(0, code)
+				shutdownState.received.CompareAndSwap(0, uint32(classifyShutdownSignal(sig)))
 			}
 		}()
 	})

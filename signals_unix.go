@@ -8,3 +8,10 @@ import (
 )
 
 func platformShutdownSignals() []os.Signal { return []os.Signal{os.Interrupt, syscall.SIGTERM} }
+
+func classifyShutdownSignal(sig os.Signal) ShutdownSignal {
+	if sig == syscall.SIGTERM {
+		return ShutdownTerminate
+	}
+	return ShutdownInterrupt
+}
