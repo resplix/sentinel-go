@@ -28,16 +28,14 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	storageSync := sentinel.NewStorageProbe(50 * time.Millisecond)
 	watcher := sentinel.NewWatcher(sentinel.WatcherConfig{
 		Memory: memory,
 		Disk: &sentinel.DiskWatch{
 			Directory:             "./data",
 			MinimumAvailableBytes: 512 * 1024 * 1024,
 		},
-		StorageSync: func() *sentinel.StorageProbe {
-			probe := sentinel.NewStorageProbe(50 * time.Millisecond)
-			return &probe
-		}(),
+		StorageSync: &storageSync,
 	})
 	watcher.WatchShutdown(sentinel.InstallShutdownSignals())
 
