@@ -10,9 +10,6 @@ func readDiskSpace(directory string) (DiskSpaceSample, error) {
 		return DiskSpaceSample{}, err
 	}
 	blockSize := stat.Bsize
-	if stat.Frsize > 0 {
-		blockSize = stat.Frsize
-	}
 	if blockSize <= 0 {
 		return DiskSpaceSample{}, unix.EINVAL
 	}
