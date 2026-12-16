@@ -133,7 +133,7 @@ The process decides when to poll and how to sequence WAL shutdown. In particular
 ## Development
 
 ```sh
-gofmt -w .
+gofmt -w *.go
 go build ./...
 ```
 
