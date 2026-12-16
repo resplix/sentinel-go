@@ -3,10 +3,10 @@
 package sentinel
 
 import (
+	"errors"
 	"net"
-	"os"
 )
 
 func readTCPSample(_ *net.TCPConn) (TCPSample, error) {
-	return TCPSample{}, &os.PathError{Op: "sample TCP", Path: "", Err: errorsUnsupported}
+	return TCPSample{}, errors.New("TCP sampling is unsupported on this platform")
 }
